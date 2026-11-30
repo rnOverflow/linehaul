@@ -1,0 +1,17 @@
+[project]
+name = "linehaul"
+version = "0.1.0"
+description = "Parcel-network engine: routing, discrete-event simulation, delay-risk model, API"
+requires-python = ">=3.11"
+dependencies = ["fastapi", "uvicorn[standard]", "numpy", "scikit-learn"]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx", "hypothesis"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.setuptools]
+packages = ["linehaul"]
