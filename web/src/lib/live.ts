@@ -52,7 +52,9 @@ class Live {
 
   private open() {
     const proto = location.protocol === "https:" ? "wss" : "ws";
-    const ws = new WebSocket(`${proto}://${location.host}/ws/live`);
+    // Static hosts (e.g. Vercel) cannot proxy WebSocket upgrades, so a build can point straight at the API.
+    const override = (import.meta as { env?: Record<string, string | undefined> }).env?.VITE_WS_URL;
+    const ws = new WebSocket(override || `${proto}://${location.host}/ws/live`);
     this.ws = ws;
     ws.onopen = () => { this.retry = 0; this.set({ connected: true }); };
     ws.onmessage = (e) => this.onMessage(JSON.parse(e.data));
