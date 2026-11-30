@@ -153,6 +153,10 @@ class Network:
             self.out[ln.a].append(ln)
         for c in self.out:
             self.out[c].sort(key=lambda ln: ln.b)  # deterministic iteration order
+        self.touching: dict[str, list[str]] = {c: [] for c in self.hubs}
+        for ln in self.lanes.values():
+            self.touching[ln.a].append(ln.id)
+            self.touching[ln.b].append(ln.id)
 
     def km(self, a: str, b: str) -> float:
         ha, hb = self.hubs[a], self.hubs[b]

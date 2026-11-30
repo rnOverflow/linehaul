@@ -48,6 +48,17 @@ class Conditions:
         )
 
 
+    def banned_lanes(self, net: Network, origin: str | None = None) -> frozenset[str]:
+        """Every lane the planner must not use (closed lanes plus lanes into or out of closed hubs)."""
+        banned = set(self.closed_lanes)
+        for hub in self.closed_hubs:
+            for lid in net.touching[hub]:
+                ln = net.lanes[lid]
+                if not self.lane_open(ln, origin):
+                    banned.add(lid)
+        return frozenset(banned)
+
+
 NO_CONDITIONS = Conditions()
 
 # --- Result types -----------------------------------------------------------------------------
@@ -339,7 +350,7 @@ def pareto_routes(
     Candidates come from Yen's k-shortest under every (time, cost, CO2) blend on a simplex grid. Each is
     then timed against the real schedule, so the numbers reported are what the parcel would experience.
     """
-    banned_l = frozenset(lid for lid, ln in net.lanes.items() if not cond.lane_open(ln, origin=src))
+    banned_l = cond.banned_lanes(net, origin=src)
     node_seqs: set[tuple[str, ...]] = set()
     for i in range(grid + 1):
         for j in range(grid + 1 - i):
