@@ -1,0 +1,85 @@
+{
+  "rows_train": 389768,
+  "rows_test": 55839,
+  "seeds_train": 14,
+  "seeds_test": 2,
+  "late_rate_train": 0.0839,
+  "late_rate_test": 0.092,
+  "auc": 0.9069,
+  "auc_slack_only": 0.8101,
+  "brier": 0.0507,
+  "brier_constant": 0.0836,
+  "calibration": [
+    {
+      "predicted": 0.0009,
+      "actual": 0.0,
+      "n": 5583
+    },
+    {
+      "predicted": 0.0036,
+      "actual": 0.0032,
+      "n": 5584
+    },
+    {
+      "predicted": 0.0074,
+      "actual": 0.0056,
+      "n": 5584
+    },
+    {
+      "predicted": 0.0132,
+      "actual": 0.0077,
+      "n": 5585
+    },
+    {
+      "predicted": 0.0217,
+      "actual": 0.0215,
+      "n": 5582
+    },
+    {
+      "predicted": 0.0343,
+      "actual": 0.0287,
+      "n": 5584
+    },
+    {
+      "predicted": 0.053,
+      "actual": 0.0546,
+      "n": 5584
+    },
+    {
+      "predicted": 0.0817,
+      "actual": 0.0874,
+      "n": 5585
+    },
+    {
+      "predicted": 0.1347,
+      "actual": 0.1622,
+      "n": 5584
+    },
+    {
+      "predicted": 0.4911,
+      "actual": 0.5491,
+      "n": 5584
+    }
+  ],
+  "trained_seconds": 43.4,
+  "features": [
+    "remaining_hops",
+    "remaining_planned_h",
+    "time_left_h",
+    "slack_ratio",
+    "air_share",
+    "sea_share",
+    "max_util",
+    "backlog_sum_h",
+    "disrupted_touch",
+    "weight_kg",
+    "is_express",
+    "is_economy",
+    "is_freight",
+    "hod_sin",
+    "hod_cos",
+    "elapsed_frac",
+    "reroutes",
+    "total_km"
+  ]
+}

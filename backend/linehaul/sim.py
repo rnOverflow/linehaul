@@ -46,9 +46,9 @@ class Service:
 
 
 SERVICES: dict[str, Service] = {
-    "EXPRESS": Service("EXPRESS", None, (1.05, 1.6), 6.0, 0.70),
-    "ECONOMY": Service("ECONOMY", (0.5, 0.5, 0.0), (1.1, 1.5), 24.0, 0.25),
-    "FREIGHT": Service("FREIGHT", (0.02, 0.6, 0.4), (1.05, 1.4), 72.0, 0.05),
+    "EXPRESS": Service("EXPRESS", None, (1.0, 1.4), 2.0, 0.70),
+    "ECONOMY": Service("ECONOMY", (0.5, 0.5, 0.0), (1.0, 1.35), 6.0, 0.25),
+    "FREIGHT": Service("FREIGHT", (0.02, 0.6, 0.4), (1.0, 1.3), 24.0, 0.05),
 }
 
 RETRY_H = 6.0
@@ -188,6 +188,7 @@ class Simulator:
         self.in_flight: set[str] = set()
         self.demand_per_h = demand_per_h
         self.chaos_per_day = chaos_per_day
+        self.generating = True  # False stops new demand and new random disruptions (used to drain)
         self.stats = {"created": 0, "delivered": 0, "on_time": 0, "reroutes": 0, "held": 0}
         self.recent_transit: deque[float] = deque(maxlen=200)
         codes = sorted(self.net.hubs)
@@ -413,7 +414,13 @@ class Simulator:
 
     # --- demand -------------------------------------------------------------------------------
 
+    def stop_generating(self) -> None:
+        """No new demand and no new random disruptions; parcels already in the network carry on."""
+        self.generating = False
+
     def _h_gen(self) -> None:
+        if not self.generating:
+            return
         hod = self.now % 24.0
         accept = (1.0 + 0.3 * math.sin(2 * math.pi * (hod - 9.0) / 24.0)) / 1.3
         if self.rng.random() < accept:
@@ -539,6 +546,8 @@ class Simulator:
             self._kick(code)
 
     def _h_chaos(self) -> None:
+        if not self.generating:
+            return
         r = self.rng
         kind = r.choices(["hub_outage", "lane_closed", "region_weather", "lane_delay"], [3, 3, 2, 2])[0]
         try:
