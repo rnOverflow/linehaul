@@ -1,0 +1,9 @@
+.git
+.venv
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+**/.hypothesis
+web/dist
+backend/artifacts/*.pkl
+docs

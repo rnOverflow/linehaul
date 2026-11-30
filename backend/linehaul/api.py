@@ -28,6 +28,8 @@ from .network import default_network
 from .routing import pareto_routes
 from .sim import SCENARIOS, SERVICES, Shipment, Simulator
 
+SVC_CODE = {"EXPRESS": "X", "ECONOMY": "E", "FREIGHT": "F"}  # one distinct letter per service on the wire
+
 CLOCK_START_ISO = "2027-01-04T00:00:00Z"  # sim hour 0 is a Monday, so weekdays read naturally
 TICK_S = 0.2
 MAX_ACTIVE_DISRUPTIONS = 40
@@ -215,7 +217,7 @@ def _public_event(e: ev.Event) -> dict:
 def _flight(e: ev.Event, s: Shipment) -> dict:
     return {
         "id": s.id, "lane": e.lane, "a": e.hub, "b": e.data["to"], "mode": e.data["mode"],
-        "dep": round(e.t, 3), "arr": e.data["arr_t"], "svc": s.service[0], "rr": s.reroutes > 0,
+        "dep": round(e.t, 3), "arr": e.data["arr_t"], "svc": SVC_CODE[s.service], "rr": s.reroutes > 0,
     }
 
 

@@ -630,7 +630,7 @@ class Simulator:
             ln = net.lanes[s.lane]  # type: ignore[index]
             flights.append({
                 "id": sid, "lane": s.lane, "a": ln.a, "b": ln.b, "mode": ln.mode, "dep": round(s.dep_t, 3),
-                "arr": round(s.arr_t, 3), "svc": s.service[0], "rr": s.reroutes > 0,
+                "arr": round(s.arr_t, 3), "svc": {"EXPRESS": "X", "ECONOMY": "E", "FREIGHT": "F"}[s.service], "rr": s.reroutes > 0,
             })
         hubs = []
         for code, h in self.hubs.items():

@@ -11,7 +11,7 @@ The job brief asks for six things. Each one maps to a part of the build:
 
 | Brief says | Linehaul shows it with |
 |---|---|
-| "Apply data analysis, design, and modeling techniques to manage and enhance data structures" | Typed network graph model, event-sourced ledger, projections, SQLite schema |
+| "Apply data analysis, design, and modeling techniques to manage and enhance data structures" | Typed network graph model, event-sourced ledger, projections, SQLite persistence |
 | "Design, code, test, document, and refine programs… troubleshoot and debug" | Python engine with unit, property-based and replay-determinism tests; CI; docs; a debugging write-up in `docs/engineering-notes.md` |
 | "Key business products, services, and processes" | Express vs economy service levels, SLAs, hubs, sort capacity, linehaul schedules, customs-free simplification noted as a non-goal |
 | "Software engineering principles and formal methods (a plus)" | Invariants stated and checked (conservation of parcels, FIFO property of the time-dependent graph, monotone clocks), property tests |
@@ -39,7 +39,7 @@ Three screens, one engine.
 
 | Module | Job | Core idea |
 |---|---|---|
-| `network.py` | Hubs, lanes, schedules | Deterministic graph from real coordinates; lane mode, cost, CO₂ derived from distance |
+| `network.py` | Hubs, lanes, schedules | Deterministic graph of 37 hubs from real coordinates; air, road and sea lanes with cost and CO₂ derived from distance |
 | `routing.py` | Routes | Schedule-aware time-dependent Dijkstra, A* (static), Yen's k-shortest, Pareto filtering |
 | `events.py` | Ledger | Append-only events; shipment state is a *fold* of its events (event sourcing) |
 | `sim.py` | World | Discrete-event simulation: Poisson demand, finite hub sort capacity, scheduled departures, lane capacity, disruptions, re-routing |
@@ -103,3 +103,9 @@ phone, but the Tower is designed for a laptop).
 4. API and live feed.
 5. Front end: design system, Tower, Route Lab, Tracker, motion.
 6. Packaging, CI, docs, screenshots, end-to-end check in a real browser.
+
+## 9. Status
+
+Built as designed, with two changes made along the way: a **sea** mode was added so the Pareto front has a
+real trade-off (see `engineering-notes.md`), and the visual direction was revised before any UI was written.
+The load planner (bin packing) listed in early ideas was cut to keep the engine focused.

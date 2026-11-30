@@ -75,7 +75,7 @@ class RiskModel:
         return [
             {"feature": FEATURES[i], "value": round(float(feats[i]), 3), "effect": round(float(deltas[i]), 4),
              "text": describe(FEATURES[i], feats[i])}
-            for i in order if abs(deltas[i]) > 0.002
+            for i in order if abs(deltas[i]) > 0.004
         ]
 
 
@@ -85,8 +85,8 @@ def describe(name: str, v: float) -> str:
         "time_left_h": f"{v:.0f} h left until the deadline",
         "max_util": f"busiest hub ahead is {v:.0%} loaded",
         "backlog_sum_h": f"{v:.1f} h of queues on the remaining route",
-        "disrupted_touch": f"{v:.0f} disrupted hub or lane on the route",
-        "remaining_hops": f"{v:.0f} hub(s) still to pass",
+        "disrupted_touch": f"{v:.0f} disrupted hub{'s' if v > 1.5 else ''} or lane{'s' if v > 1.5 else ''} on the route",
+        "remaining_hops": "its next hub is the destination" if v < 0.5 else f"{v:.0f} hub{'s' if v > 1.5 else ''} still to pass",
         "remaining_planned_h": f"{v:.0f} h of travel still planned",
         "sea_share": f"{v:.0%} of the remaining distance goes by sea",
         "air_share": f"{v:.0%} of the remaining distance goes by air",
