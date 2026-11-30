@@ -21,6 +21,7 @@ make serve     # builds the web app and serves everything on http://localhost:80
 ```
 
 For development, run `make api` and `make web` in two terminals and open http://localhost:5173.
+`make test` runs the backend tests and the web type-check.
 `docker compose up` builds the same thing as one image (see the note on Docker below).
 
 ## What you can do
