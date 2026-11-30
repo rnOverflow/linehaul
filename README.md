@@ -10,6 +10,24 @@ it is not affiliated with DHL.
 
 ![The Tower during a strike at Leipzig](docs/screenshots/tower-typhoon.png)
 
+## Why it exists
+
+Express logistics is a planning problem under constant disruption: which route, how long will it take, what
+happens when a hub closes, which parcels are about to be late. LINEHAUL is a small but complete version of
+that problem, with every number on screen coming from the engine underneath. It was written to show the
+skills the job brief asks for, each tied to something you can run:
+
+| The brief asks for | Where to see it |
+|---|---|
+| Data analysis, design and modelling | the network model, the event ledger with its projections, and a delay model scored on held-out data |
+| Designing, coding, testing, documenting and debugging | 50 tests including property-based ones, plus [`docs/engineering-notes.md`](docs/engineering-notes.md), a log of real bugs and how they were found |
+| Business products, services and processes | express, economy and sea-freight service levels, deadlines, hub sorting capacity, lane timetables, disruptions |
+| Software engineering principles and formal methods | stated invariants, each one a test: parcels are conserved, time never runs backwards, leaving later never arrives earlier, the same seed replays identically |
+| New technologies and willingness to learn | a live WebSocket feed, a gradient-boosted model served online, a canvas-rendered map |
+
+**Built with** Python 3.13, FastAPI, NumPy, scikit-learn, pytest and Hypothesis on the back end; React,
+TypeScript, Vite, d3-geo and Framer Motion on the front end; Docker and GitHub Actions for packaging and CI.
+
 ## Run it
 
 You need Python 3.11+ and Node 22.
